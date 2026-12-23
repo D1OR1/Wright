@@ -8,3 +8,10 @@
 - Next 30 days: week 1 stability and repeatable checks; week 2 archives and evidence; week 3 one local-browser interactive experiment; week 4 usability review and removal of anything not earning its place. These are candidates, not commitments.
 - First test cases: home and /evolution navigation; WebGL denied on explicit game load; documents still reachable; game playable on supported GPU; mobile layout; typecheck and production build.
 - Out of MVP: visitor submissions (privacy/moderation/storage), historical screenshots not yet captured in the archive, metrics without evidence.
+
+## 2026-12-24 · 访客问候
+
+- 首页保留「来自远方的访客」，不再自动查询访客城市或在控制台记录定位结果。此改动不涉及文章接口、游戏代码或依赖版本。
+- 基线：本地首版生产构建，移动视口 Chromium，每次使用新上下文，文章及定位均拦截为合成响应；3 次首页首次加载均尝试 1 次定位和 2 次文章请求。这是测试条件下的请求数，不是访客流量。
+- 回归重点：首次进入与经进化实验室返回首页都应为 0 次定位请求；核对固定问候、文档标签、WebGL 降级和游戏启动。文章真实上游与硬件 GPU 仍需独立验收。
+- 后续：先用浏览器回归明确文章加载的空/错/部分成功状态，再决定是否延迟隐藏标签的数据加载。框架迁移放在独立提交中验证。
