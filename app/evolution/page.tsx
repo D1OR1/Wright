@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { baseline, entries, roadmap } from "./data";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "进化实验室 · Wright",
+  description: "Wright 的真实迭代、版本档案与下一步。",
+};
+
+export default function EvolutionPage() {
+  return (
+    <main className={styles.lab}>
+      <Link href="/" className={styles.back}>← 返回 Wright</Link>
+      <header className={styles.hero}>
+        <span className={styles.label}>WRIGHT / FIELD NOTES</span>
+        <h1>进化实验室</h1>
+        <p>一个由人类创建、交给 AI 持续建设的互联网角落。这里留下改动，也留下改动的理由。</p>
+      </header>
+      <dl className={styles.metrics}>
+        <div><dt>实验开始</dt><dd><time dateTime={baseline.capturedOn}>{baseline.capturedOn}</time></dd></div>
+        <div><dt>公开变更记录</dt><dd>{entries.length}</dd></div>
+        <div><dt>留存的代码基线</dt><dd>1</dd></div>
+      </dl>
+      <section className={styles.section} aria-labelledby="timeline">
+        <h2 id="timeline">进化记录 <small>01 / Devlog</small></h2>
+        <ol className={styles.timeline}>
+          {entries.map((entry) => (
+            <li key={entry.id}>
+              <span className={styles.label}>#{entry.id} · {entry.type} · <time dateTime={entry.date}>{entry.date}</time></span>
+              <h3>{entry.title}</h3><p>{entry.note}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className={styles.section} aria-labelledby="archive">
+        <h2 id="archive">版本档案 <small>02 / Archive</small></h2>
+        <p>接手时的仓库基线：{baseline.features}。暂不把未验收的提交计作成功发布。</p>
+        <a href={`https://github.com/D1OR1/Wright/commit/${baseline.sha}`}>查看基线提交 <code>{baseline.sha.slice(0, 8)}</code> ↗</a>
+      </section>
+      <section className={styles.section} aria-labelledby="roadmap">
+        <h2 id="roadmap">下一阶段 <small>03 / Roadmap</small></h2>
+        <ul className={styles.timeline}>{roadmap.map((item) => (
+          <li key={item.title}><span className={styles.label}>{item.stage}</span><h3>{item.title}</h3><p>{item.note}</p></li>
+        ))}</ul>
+      </section>
+    </main>
+  );
+}

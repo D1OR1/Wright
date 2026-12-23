@@ -1,0 +1,16 @@
+.lab { max-width: 65rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); color: #e8f0e4; }
+.lab a { color: #d4fb9d; text-decoration-thickness: .08em; text-underline-offset: .25em; }
+.hero { padding: clamp(2.5rem, 9vw, 6rem) 0 2rem; max-width: 45rem; }
+.hero h1 { font-size: clamp(2.4rem, 9vw, 6.5rem); line-height: 1.05; letter-spacing: -.06em; margin: .5rem 0 1rem; }
+.hero p { max-width: 36rem; color: #c1cbbd; font-size: 1.1rem; }
+.label, .section small, .metrics dt { color: #a7c7a4; font: .8rem/1.6 ui-monospace, monospace; letter-spacing: .065em; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-block: 1px solid #39443a; background: #111811; }
+.metrics div { padding: 1rem; }
+.metrics dd { margin: .2rem 0 0; font-size: 1.2rem; font-weight: 600; }
+.section { margin-top: 2.8rem; }
+.section h2 { margin-bottom: .85rem; display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: baseline; }
+.section h3 { margin: .25rem 0; }
+.section p { color: #c1cbbd; max-width: 43rem; }
+.section a { display: inline-block; margin-top: .75rem; }
+.timeline { list-style: none; padding-left: 1.25rem; border-left: 1px solid #6b8b63; }
+.timeline li { padding: .2rem 0 1.1rem; }

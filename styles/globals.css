@@ -160,3 +160,22 @@ main {
   }
 
 }
+
+.wright-signal {
+  max-width: 70rem;
+  margin: 1.5rem auto;
+  width: calc(100% - 2rem);
+  padding: 1.2rem clamp(1rem, 3vw, 2rem);
+  border: 1px solid #2c3b3d;
+  background: #101718;
+  color: #eef6ee;
+}
+.wright-signal p { margin-bottom: .45rem; }
+.wright-signal a, .wright-signal button { color: #d4fb9d; }
+.wright-signal button {
+  background: transparent;
+  border: 1px solid currentColor;
+  font: inherit;
+  padding: .4rem .85rem;
+  cursor: pointer;
+}
