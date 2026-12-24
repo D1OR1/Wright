@@ -3,12 +3,13 @@ function getOrigin() {
   return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"; // 服务器
 }
 
-async function requestYuque(path: string) {
+async function requestYuque(path: string, signal?: AbortSignal) {
   const origin = getOrigin();
   const res = await fetch(
     `${origin}/api/yuque?path=${encodeURIComponent(path)}`,
     {
       cache: "no-store",
+      signal,
     }
   );
   if (!res.ok) throw new Error(`/api/yuque ${res.status}`);
@@ -35,14 +36,14 @@ export async function getYuqueUserRepos(login: string) {
   return requestYuque(path);
 }
 // 获取知识库内的文章列表
-export async function getYuqueArticleList(repo: string) {
+export async function getYuqueArticleList(repo: string, signal?: AbortSignal) {
   const path = `/repos/${encodeURIComponent(repo)}/toc`;
-  return requestYuque(path);
+  return requestYuque(path, signal);
 }
 // 获取知识库内的某个文章
-export async function getYuqueArticle(repo: string, doc: string) {
+export async function getYuqueArticle(repo: string, doc: string, signal?: AbortSignal) {
   const path = `/repos/${encodeURIComponent(repo)}/docs/${encodeURIComponent(
     doc
   )}`;
-  return requestYuque(path);
+  return requestYuque(path, signal);
 }

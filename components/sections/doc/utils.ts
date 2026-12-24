@@ -26,8 +26,10 @@ export async function getStore(repo: string) {
 }
 
 // 获取知识库内的文章列表
-export async function getArticleList(repo: string) {
-  return await getYuqueArticleList(repo);
+export async function getArticleList(repo: string, signal?: AbortSignal) {
+  const list = await getYuqueArticleList(repo, signal);
+  if (!Array.isArray(list)) throw new Error("Invalid article list");
+  return list;
 }
 
 // 获取知识库内的文章列表长度
@@ -37,8 +39,8 @@ export async function getArticleListLength(repo: string) {
 }
 
 // 获取知识库内的文章
-export async function getArticle(repo: string, doc: string) {
-  return await getYuqueArticle(repo, doc);
+export async function getArticle(repo: string, doc: string, signal?: AbortSignal) {
+  return getYuqueArticle(repo, doc, signal);
 }
 
 // 获取前端知识库defaultRepo
@@ -69,7 +71,8 @@ export async function fetchArticlesStream({
   onArticleFound: (article: ArticleType, index: number) => void;
   abortSignal?: AbortSignal;
 }) {
-  const dataList = await getArticleList(repo);
+  const dataList = await getArticleList(repo, abortSignal);
+  let failed = false;
   let count = 0;
   let currentIndex = startIndex;
   const CONCURRENCY = 3;
@@ -79,15 +82,18 @@ export async function fetchArticlesStream({
   const fetchOne = async (index: number) => {
     if (abortSignal?.aborted) return;
     try {
-      const article = await getArticle(repo, dataList[index].id);
+      const entry = dataList[index];
+      // TOC groups can lack a document ID. Never request details for them.
+      if (entry?.id == null || entry.id === "") return;
+      const article = await getArticle(repo, entry.id, abortSignal);
       if (abortSignal?.aborted) return;
 
       if (article && article.body && article.body.length > 0) {
         onArticleFound(article, index);
         count++;
       }
-    } catch (e) {
-      console.error(`Failed to fetch article ${dataList[index].id}`, e);
+    } catch {
+      if (!abortSignal?.aborted) failed = true;
     }
   };
 
@@ -122,7 +128,7 @@ export async function fetchArticlesStream({
   await Promise.all(activePromises);
 
   // 返回是否还有更多
-  return currentIndex < dataList.length;
+  return { nextIndex: currentIndex, hasMore: currentIndex < dataList.length, failed };
 }
 
 export function jumpToArticle(id: string): string {
