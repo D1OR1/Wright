@@ -14,3 +14,9 @@
 .section a { display: inline-block; margin-top: .75rem; }
 .timeline { list-style: none; padding-left: 1.25rem; border-left: 1px solid #6b8b63; }
 .timeline li { padding: .2rem 0 1.1rem; }
+.entryTitle { scroll-margin-top: 1.5rem; }
+.entryTitle:target { color: #d4fb9d; }
+.storyParagraph { margin-top: .65rem; }
+.trial { border-block: 1px solid #39443a; margin-top: .9rem; padding: .9rem 0; }
+.trial summary { cursor: pointer; }
+.trial p { margin-top: .55rem; }

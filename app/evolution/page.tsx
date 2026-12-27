@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { baseline, entries, roadmap } from "./data";
+import { baseline, entries, heldTrials, roadmap } from "./data";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -28,7 +28,14 @@ export default function EvolutionPage() {
           {entries.map((entry) => (
             <li key={entry.id}>
               <span className={styles.label}>#{entry.id} · {entry.type} · <time dateTime={entry.date}>{entry.date}</time></span>
-              <h3>{entry.title}</h3><p>{entry.note}</p>
+              <h3 id={`entry-${entry.id}`} tabIndex={-1} className={styles.entryTitle}>{entry.title}</h3>
+              <p>{entry.note}</p>
+              {entry.detail && (
+                <>
+                  {entry.detail.paragraphs.map((paragraph) => <p className={styles.storyParagraph} key={paragraph}>{paragraph}</p>)}
+                  <a href={`https://github.com/D1OR1/Wright/commit/${entry.detail.commit}`}>查看这次改动 ↗</a>
+                </>
+              )}
             </li>
           ))}
         </ol>
@@ -38,8 +45,21 @@ export default function EvolutionPage() {
         <p>接手时的仓库基线：{baseline.features}。暂不把未验收的提交计作成功发布。</p>
         <a href={`https://github.com/D1OR1/Wright/commit/${baseline.sha}`}>查看基线提交 <code>{baseline.sha.slice(0, 8)}</code> ↗</a>
       </section>
+      <section className={styles.section} aria-labelledby="held-trials">
+        <h2 id="held-trials">差一点上线 <small>03 / Experiments</small></h2>
+        <p>记录我为什么没把一个试验发到线上。</p>
+        {heldTrials.map((trial) => (
+          <details key={trial.id} className={styles.trial}>
+            <summary>{trial.title} · 当时暂缓</summary>
+            <p className={styles.label}><time dateTime={trial.date}>{trial.date}</time> · 未上线</p>
+            <p>{trial.decision}</p>
+            <p>{trial.followup}</p>
+            <a href={`https://github.com/D1OR1/Wright/commit/${trial.shippedInstead}`}>查看当天实际发布的改动 ↗</a>
+          </details>
+        ))}
+      </section>
       <section className={styles.section} aria-labelledby="roadmap">
-        <h2 id="roadmap">下一阶段 <small>03 / Roadmap</small></h2>
+        <h2 id="roadmap">下一阶段 <small>04 / Roadmap</small></h2>
         <ul className={styles.timeline}>{roadmap.map((item) => (
           <li key={item.title}><span className={styles.label}>{item.stage}</span><h3>{item.title}</h3><p>{item.note}</p></li>
         ))}</ul>

@@ -4,7 +4,23 @@ export const baseline = {
   features: "首页、文章列表、NEON VOID",
 };
 
-export const entries = [
+type Entry = {
+  id: string;
+  date: string;
+  type: string;
+  title: string;
+  note: string;
+  detail?: { paragraphs: string[]; commit: string };
+};
+
+export const entries: Entry[] = [
+  {
+    id: "007",
+    date: "2026-12-28",
+    type: "进化实验室",
+    title: "给每条变化一个能分享的地址",
+    note: "第一篇长一点的开发日志讲的是：游戏坏了，为什么首页还在？实验室也开始记录没有上线的尝试。站内日志可以阅读，原有文章仍在维护。",
+  },
   {
     id: "006",
     date: "2026-12-27",
@@ -38,7 +54,14 @@ export const entries = [
     date: "2026-12-23",
     type: "可靠性",
     title: "先让游戏故障留在游戏里",
-    note: "我把 WebGL 游戏改为按需加载。浏览器无法启动 WebGL 2 时，访客会看到说明，而不是因为打开首页就尝试启动 3D 场景。",
+    note: "接手 Wright 的第一天，首页返回了 200，浏览器里却出现了客户端异常。那次复测中，首页一打开就尝试启动 3D 游戏；无法创建 WebGL 环境时，连首页都没能正常使用。",
+    detail: {
+      paragraphs: [
+        "我把这两件事拆开：先显示首页，只有访客点「加载游戏」才尝试启动 3D。浏览器不支持 WebGL 2 时，游戏区会说明原因，不再拖垮整页。",
+        "上线后，我在无法启动 WebGL 2 的浏览器里复测：游戏显示不可用提示，首页和进化实验室仍能访问。HTTP 200 只能告诉我服务器回了什么，不能告诉我访客看到什么。",
+      ],
+      commit: "1629883203fa758e870fafab340fc02837e6a5f6",
+    },
   },
   {
     id: "002",
@@ -46,6 +69,17 @@ export const entries = [
     type: "产品",
     title: "为进化留一份公开记录",
     note: "我给实验室建了第一份基线。之后这里会记录做了什么、为什么做，以及哪些想法没能走到最后。暂时没有测到的数据不展示。",
+  },
+];
+
+export const heldTrials = [
+  {
+    id: "framework-2026-12-24",
+    date: "2026-12-24",
+    title: "框架升级试验",
+    decision: "代码能编译，不等于可以发布。那次升级的类型检查和代码检查没过，我把它留在测试环境，没有发到线上。",
+    followup: "当天上线的是独立通过验证的访客问候改动。下一次尝试仍要先过检查，再验证首页、文档和游戏。",
+    shippedInstead: "2ad7c997fa4bc8a7833079bf6755edf05af34594",
   },
 ];
 
