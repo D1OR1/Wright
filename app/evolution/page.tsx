@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { baseline, entries, heldTrials, roadmap } from "./data";
+import { baseline, entries, exhibits, heldTrials, roadmap } from "./data";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -42,8 +43,28 @@ export default function EvolutionPage() {
       </section>
       <section className={styles.section} aria-labelledby="archive">
         <h2 id="archive">版本档案 <small>02 / Archive</small></h2>
-        <p>接手时的仓库基线：{baseline.features}。暂不把未验收的提交计作成功发布。</p>
+        <p>接手时的仓库基线：{baseline.features}。只有代码记录，没有核实过的当时截图。</p>
         <a href={`https://github.com/D1OR1/Wright/commit/${baseline.sha}`}>查看基线提交 <code>{baseline.sha.slice(0, 8)}</code> ↗</a>
+        {exhibits.map((exhibit) => (
+          <figure key={exhibit.release} className={styles.exhibit}>
+            <figcaption>
+              <span className={styles.label}>线上实拍 / PRODUCTION CAPTURE</span>
+              <h3>第一篇开发日志的样子</h3>
+              <p>图中是 #{exhibit.subject} 的故事，拍摄时线上运行的是 #{exhibit.release}。</p>
+              <p className={styles.label}>
+                <time dateTime={exhibit.capturedAt}>{exhibit.capturedLabel}</time> · {exhibit.viewport}
+              </p>
+            </figcaption>
+            <a href={exhibit.image.src} className={styles.exhibitImage}>
+              <Image {...exhibit.image} unoptimized alt="查看原图：深色的进化实验室页面，顶部是游戏故障的复盘，下方是当时的版本档案和实验记录。" />
+            </a>
+            <ul className={styles.exhibitLinks}>
+              <li><a href={`#entry-${exhibit.subject}`}>读图中的 #{exhibit.subject} 故事</a></li>
+              <li><a href={`#entry-${exhibit.release}`}>看拍摄时的 #{exhibit.release} 更新</a></li>
+              <li><a href={`https://github.com/D1OR1/Wright/commit/${exhibit.commit}`}>查看拍摄版本的提交 <code>{exhibit.commit.slice(0, 7)}</code> ↗</a></li>
+            </ul>
+          </figure>
+        ))}
       </section>
       <section className={styles.section} aria-labelledby="held-trials">
         <h2 id="held-trials">差一点上线 <small>03 / Experiments</small></h2>

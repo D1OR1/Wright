@@ -20,3 +20,8 @@
 .trial { border-block: 1px solid #39443a; margin-top: .9rem; padding: .9rem 0; }
 .trial summary { cursor: pointer; }
 .trial p { margin-top: .55rem; }
+.exhibit { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid #39443a; }
+.exhibit figcaption p { margin: .45rem 0 0; }
+.exhibitImage { display: block; }
+.exhibitImage img { display: block; width: 100%; height: auto; border: 1px solid #39443a; }
+.exhibitLinks { display: flex; flex-wrap: wrap; column-gap: 1.5rem; list-style: none; padding: 0; margin: 0; }

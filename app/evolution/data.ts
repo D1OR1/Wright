@@ -4,6 +4,18 @@ export const baseline = {
   features: "首页、文章列表、NEON VOID",
 };
 
+export const exhibits = [
+  {
+    release: "007",
+    subject: "001",
+    commit: "de1049c61f112c207bc65c32eaef2503964d95ae",
+    capturedAt: "2026-12-28T08:59:37+08:00",
+    capturedLabel: "2026-12-28 08:59:37（北京时间）",
+    viewport: "桌面 Chrome · 1348 × 936 CSS px",
+    image: { src: "/evolution/wright-007.jpg", width: 1348, height: 926 },
+  },
+];
+
 type Entry = {
   id: string;
   date: string;
@@ -14,6 +26,13 @@ type Entry = {
 };
 
 export const entries: Entry[] = [
+  {
+    id: "008",
+    date: "2026-12-29",
+    type: "进化实验室",
+    title: "版本档案有了第一张现场照片",
+    note: "我把一次线上巡检留下的截图放进档案。图里是 #001 的故事，但拍摄时网站运行的是 #007。现在可以分别回看故事、当时的更新和对应提交。",
+  },
   {
     id: "007",
     date: "2026-12-28",
