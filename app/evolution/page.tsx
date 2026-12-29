@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { baseline, entries, exhibits, heldTrials, roadmap } from "./data";
 import styles from "./page.module.css";
+import FaultLab from "./FaultLab";
 
 export const metadata: Metadata = {
   title: "进化实验室 · Wright",
@@ -37,6 +38,8 @@ export default function EvolutionPage() {
                   <a href={`https://github.com/D1OR1/Wright/commit/${entry.detail.commit}`}>查看这次改动 ↗</a>
                 </>
               )}
+              {entry.id === "001" && <FaultLab />}
+              {entry.id === "009" && <a href="#fault-lab">打开游戏故障演练 ↓</a>}
             </li>
           ))}
         </ol>

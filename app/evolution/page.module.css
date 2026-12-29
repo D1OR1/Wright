@@ -25,3 +25,11 @@
 .exhibitImage { display: block; }
 .exhibitImage img { display: block; width: 100%; height: auto; border: 1px solid #39443a; }
 .exhibitLinks { display: flex; flex-wrap: wrap; column-gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+.faultLab { margin-top: 1.4rem; padding: clamp(.8rem, 3vw, 1.35rem); max-width: 44rem; background: #111811; border: 1px solid #39443a; }
+.faultLab h4 { margin: .3rem 0 .55rem; font-size: 1.2rem; }
+.faultCases { margin: .9rem 0; border-bottom: 1px solid #39443a; }
+.faultCases details { border-top: 1px solid #39443a; }
+.faultCases summary { cursor: pointer; min-height: 2.75rem; padding: .65rem 0; }
+.faultCases details[open] summary { color: #d4fb9d; }
+.faultCases details p { margin: 0 0 .85rem 1rem; }
+.faultEvidence { font-size: .9rem; }
