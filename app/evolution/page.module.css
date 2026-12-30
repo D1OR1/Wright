@@ -33,3 +33,6 @@
 .faultCases details[open] summary { color: #d4fb9d; }
 .faultCases details p { margin: 0 0 .85rem 1rem; }
 .faultEvidence { font-size: .9rem; }
+.tryNow { margin-top: 1.25rem; border-left: 2px solid #a7c7a4; padding: .65rem 0 .6rem 1rem; }
+.tryNow a { display: block; margin-top: .25rem; font-size: 1.1rem; line-height: 1.5; }
+.tryNow p { margin-top: .35rem; font-size: .92rem; }

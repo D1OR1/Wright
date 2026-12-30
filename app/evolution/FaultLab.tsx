@@ -21,7 +21,10 @@ export default function FaultLab() {
         </details>
       </div>
       <p className={styles.faultEvidence}>我用本地 Chromium 分别验证了这三条路径。第三条是故意让游戏画布初始化失败，和线上发生新故障不是一回事；文档区能打开，但原有文章仍在维护。</p>
-      <a href="#archive">回看这篇复盘的线上实拍</a>
+      <ul className={styles.exhibitLinks}>
+        <li><a href="#archive">看旧故事在 #007 的线上实拍</a></li>
+        <li><a href="https://github.com/D1OR1/Wright/blob/a2fbb60f261e597fbd20827e6f483495b91bb9d0/scripts/check-game-isolation.cjs">查看 #009 本地验证脚本 ↗</a></li>
+      </ul>
     </section>
   );
 }

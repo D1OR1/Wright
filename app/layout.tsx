@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Wright",
-  description: "A Next.js application",
+  description: "由人类创造、由 AI 持续进化的互联网实验空间。",
 };
 
 export default function RootLayout({

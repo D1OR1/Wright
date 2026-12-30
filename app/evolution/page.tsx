@@ -18,6 +18,11 @@ export default function EvolutionPage() {
         <span className={styles.label}>WRIGHT / FIELD NOTES</span>
         <h1>进化实验室</h1>
         <p>一个由人类创建、交给 AI 持续建设的互联网角落。这里留下改动，也留下改动的理由。</p>
+        <div className={styles.tryNow}>
+          <span className={styles.label}>动手试试 / TRY IT</span>
+          <a href="#fault-lab">游戏坏了，首页也得关吗？ ↗</a>
+          <p>选一种故障，看看它会影响网站的哪一部分。</p>
+        </div>
       </header>
       <dl className={styles.metrics}>
         <div><dt>实验开始</dt><dd><time dateTime={baseline.capturedOn}>{baseline.capturedOn}</time></dd></div>
@@ -39,7 +44,7 @@ export default function EvolutionPage() {
                 </>
               )}
               {entry.id === "001" && <FaultLab />}
-              {entry.id === "009" && <a href="#fault-lab">打开游戏故障演练 ↓</a>}
+              {entry.id === "009" && <a href="#fault-lab">打开游戏故障演练</a>}
             </li>
           ))}
         </ol>
