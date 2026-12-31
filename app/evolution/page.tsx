@@ -43,6 +43,7 @@ export default function EvolutionPage() {
                   <a href={`https://github.com/D1OR1/Wright/commit/${entry.detail.commit}`}>查看这次改动 ↗</a>
                 </>
               )}
+              {entry.id === "011" && <Link href="/shift">去值班室：两个 200，哪一个该重试？</Link>}
               {entry.id === "001" && <FaultLab />}
               {entry.id === "009" && <a href="#fault-lab">打开游戏故障演练</a>}
             </li>

@@ -17,7 +17,7 @@ async function main() {
     assert.equal(version.status, 0, version.stderr);
     console.log("QA runner:", require("playwright/package.json").version, version.stdout.trim(), process.platform, process.arch);
     const paths = ["check-game-isolation.cjs"];
-    if (!process.argv.includes("--game-only")) paths.push("check-lab-navigation.cjs");
+    if (!process.argv.includes("--game-only")) paths.push("check-lab-navigation.cjs", "check-shift.cjs");
     for (const name of paths) {
       const result = spawnSync(process.execPath, [resolve(__dirname, "../../scripts", name)], {
         env: { ...process.env, CHROMIUM_BINARY: binary, PLAYWRIGHT_MODULE: require.resolve("playwright") },

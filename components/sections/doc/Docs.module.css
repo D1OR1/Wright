@@ -4,6 +4,7 @@
 }
 
 .docsAll {
+  padding-block: 5rem 2rem;
   min-height: 100vh;
   position: relative;
   overflow: hidden;

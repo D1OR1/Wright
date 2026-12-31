@@ -1,138 +1,72 @@
 .hero {
-  min-height: 100vh;
+  color: #f6f8ec;
+  background: linear-gradient(100deg, #02090ceb 8%, #06101499 54%, #05101444),
+    url('/images/heroPic.jpg') center / cover no-repeat;
+  min-height: 85vh;
+  min-height: 85svh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: url('/images/heroPic.jpg') no-repeat center center;
-  background-size: cover;
-  color: var(--text-color);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Hero部分使用全局背景，无需独立背景效果 */
-.content {
-  margin-top: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-direction: column;
-  gap: 20px;
-  position: relative;
-  z-index: 1;
+  padding: 5rem 6vw 2rem;
+  gap: 2rem;
 }
-
-.textContent {
+.content, .signature { width: min(100%, 67rem); margin-inline: auto; }
+.content {
   flex: 1;
-  max-width: 600px;
-}
-
-.title {
-  font-size: 25px;
-  font-weight: 700;
-  margin-bottom: 20px;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-align: center;
-  animation: titleGlow 3s ease-in-out infinite alternate;
-  text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-  
-}
-
-@keyframes titleGlow {
-  0% {
-    filter: brightness(1);
-  }
-  100% {
-    filter: brightness(1.2);
-  }
-}
-
-.slogan {
-  font-size: 18px ;
-  font-weight: 500;
-  margin-bottom: 30px;
-  opacity: 0.9;
-  text-align: center;
-  color: var(--text-light);
-  animation: sloganFade 4s ease-in-out infinite alternate;
-}
-
-@keyframes sloganFade {
-  0% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.description {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  margin-bottom: 40px;
-  font-weight: 400;
-  opacity: 0.8;
-}
-
-.cta {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-}
-
-.primaryBtn,
-.secondaryBtn {
-  padding: 15px 30px;
-  border: none;
-  border-radius: 50px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.secondaryBtn {
-  background:var(--text-color);
-  color: var(--bg-color);
-  height: 40px;
-  display: inline-flex;
-  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, 34%);
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  gap: 2rem;
 }
-
-.secondaryBtn:hover::before {
-  width: 100%;
+.kicker { font-size: .9rem; letter-spacing: .1em; }
+.hero h1 {
+  font-size: clamp(5rem, 10vw, 9rem);
+  line-height: 1.08;
+  letter-spacing: -.07em;
+  margin: .25rem 0 1.5rem;
 }
-
-.secondaryBtn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(0, 212, 255, 0.3);
+.hero h1 span, .lab { color: #d4fb9d; }
+.intro { font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.85; }
+.lab { display: inline-block; padding-block: .75rem; text-underline-offset: .35em; }
+.hero a:focus-visible { outline: 3px solid white; outline-offset: 6px; }
+.ticket {
+  display: block;
+  background: #d4fb9d;
+  color: #102019;
+  text-decoration: none;
+  padding: clamp(1.2rem, 2.1vw, 2rem);
+  box-shadow: 0 6px 0 #80ac6b;
 }
+.serial, .enter { display: flex; align-items: center; justify-content: space-between; }
+.serial { font: bold .85rem/1.5 ui-monospace, monospace; letter-spacing: .07em; }
+.serial span::after {
+  content: "";
+  display: inline-block;
+  width: 3rem;
+  height: 1rem;
+  margin-left: .5rem;
+  vertical-align: middle;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px);
+}
+.ticket strong { display: block; font-size: clamp(1.8rem, 2.7vw, 2.6rem); line-height: 1.25; margin: 2.5rem 0; }
+.enter { border-top: 1px dashed currentColor; padding-top: 1rem; font-weight: 700; }
+.enter span { font-size: 1.6rem; line-height: 1; }
+.ticket:hover .enter { text-decoration: underline; text-underline-offset: .3em; }
+.signature { display: flex; align-items: center; gap: .85rem; text-shadow: 0 1px 3px black; }
+.signature img { border-radius: 50%; object-fit: cover; }
+.signature h2 { font-size: .96rem; }
+.signature p { font-size: .85rem; text-wrap: balance; }
 
-@media (max-width: 768px) {
-  .hero .content {
-    flex-direction: column;
-    text-align: center;
-    gap: 40px;
+@media (max-width: 760px) {
+  .hero {
+    background: linear-gradient(#02090c88, #02090cc9), url('/images/heroPic.jpg') center / cover;
+    padding: 4.5rem 6vw 1.5rem;
+    gap: 2rem;
   }
-
-  .hero .title {
-    font-size: 20px
-  }
-
-  .hero .slogan {
-    font-size: 1.2rem;
-  }
-
-  .hero .cta {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+  .content { grid-template-columns: 1fr; gap: 1rem; align-content: center; }
+  .content, .signature { max-width: 26rem; }
+  .hero h1 { font-size: clamp(3.7rem, 19vw, 5rem); margin: .2rem 0 1rem; }
+  .intro { font-size: .94rem; }
+  .ticket strong { margin: 1rem 0; font-size: 1.65rem; }
+  .enter { padding-top: .75rem; }
+  .signature img { width: 38px; height: 38px; }
 }
