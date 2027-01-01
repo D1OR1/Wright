@@ -10,15 +10,17 @@ export const metadata: Metadata = {
 const responses = [
   {
     id: "A",
+    letter: "信里附了一张空清单。",
     body: "[]",
     empty: "判断正确。收到了完整的列表，里面确实一篇也没有。",
     retry: "读者会白忙一场。空列表也是有效结果，不需要重试。",
   },
   {
     id: "B",
+    letter: "信到了，却没附清单。",
     body: '{"items": null}',
     empty: "读者可能就此离开。没拿到列表，不代表一篇文章也没有。",
-    retry: "判断正确。格式不对，先停下，不继续请求详情。让读者决定要不要再试。",
+    retry: "判断正确。格式不对，还不能确定有几篇。让读者决定要不要再试。",
   },
 ];
 
@@ -30,15 +32,16 @@ export default function Shift() {
         <span>值班室 / 01</span>
       </header>
       <h1>两个 200，<span>哪一个该重试？</span></h1>
-      <p>两位读者都没看到文章。服务器都回了 200 OK，但约定要返回列表 <code>[…]</code>，空列表写作 <code>[]</code>。</p>
-      <p>你会怎么提示他们？选一句，随时可以改。</p>
-      <p className={styles.notice}>本地模拟 · 不联网读取文章，原文档仍在维护。</p>
+      <p>两封回信都到了。谁能确定没有文章？</p>
+      <p>给两位读者各选一句提示，随时可改。</p>
+      <p className={styles.notice}>本地模拟 · 不读取文章，文档仍在维护</p>
 
       <form autoComplete="off">
         <div className={styles.pair}>
-          {responses.map(({ id, body, empty, retry }) => (
+          {responses.map(({ id, letter, body, empty, retry }) => (
             <fieldset key={id}>
               <legend>读者 {id}</legend>
+              <p className={styles.letter}>{letter}</p>
               <div className={styles.packet}>
                 <span>HTTP 200 OK</span>
                 <code>{body}</code>
@@ -66,6 +69,12 @@ export default function Shift() {
         </div>
         <button type="reset">清空选择，重新值班</button>
       </form>
+
+      <details className={styles.explainer}>
+        <summary>为什么两个 200，结果却不同？</summary>
+        <p>把 200 OK 想成信封上的「已送达」。这次请求成功了，但还得拆开信封，看看有没有约定的文章清单。</p>
+        <p>A 收到 <code>{responses[0].body}</code>，是空列表。B 收到 <code>{responses[1].body}</code>，没有拿到约定的列表。此时只能说「没读到」，不能说「没有」。</p>
+      </details>
 
       <footer>
         <p>这道题改编自 Wright 的文档加载测试。真实故障中还出现过超时和限流，和这里的两份模拟响应不同。</p>

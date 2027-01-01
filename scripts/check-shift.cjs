@@ -5,6 +5,64 @@ const origin = new URL(process.env.WRIGHT_TEST_ORIGIN || "http://127.0.0.1:3044"
 assert.equal(origin.protocol, "http:");
 assert.equal(origin.hostname, "127.0.0.1");
 
+// DOM visibility alone does not mean the explanation was inside the viewport.
+async function checkFirstReply(page) {
+  const feedback = page.getByRole("group", { name: "读者 A" }).getByRole("status");
+  for (const selector of ["strong:visible", "p:visible"]) {
+    const box = await feedback.locator(selector).boundingBox();
+    assert(box && box.y >= 0 && box.y + box.height <= page.viewportSize().height,
+      "First reader's message and explanation must fit without scrolling");
+  }
+  assert.equal(await page.evaluate(() => scrollY), 0);
+}
+
+// Start at a shared link, with no locator-directed focus or click to help Tab.
+async function directEntry(browser, js) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 }, javaScriptEnabled: js });
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(new URL("/shift", origin).href);
+  await page.evaluate(() => document.fonts.ready);
+  const key = async (name, target) => {
+    await page.keyboard.press(name);
+    assert(await page.locator(target + ":focus-visible").count(), "Expected focus on " + target);
+  };
+  const statuses = page.getByRole("status");
+  await key("Tab", 'a[href="/"]');
+  await key("Tab", "#A-empty");
+  await key("ArrowRight", "#A-retry");
+  await checkFirstReply(page);
+  assert.match(await statuses.nth(0).ariaSnapshot(), /白忙一场/);
+  await key("ArrowLeft", "#A-empty");
+  await checkFirstReply(page);
+  const revised = await statuses.nth(0).ariaSnapshot();
+  assert.match(revised, /判断正确/);
+  assert.doesNotMatch(revised, /白忙一场/);
+  await key("Tab", "#B-empty");
+  await key("Space", "#B-empty");
+  assert.match(await statuses.nth(1).ariaSnapshot(), /不代表一篇文章也没有/);
+  await key("ArrowRight", "#B-retry");
+  assert.match(await statuses.nth(1).ariaSnapshot(), /判断正确/);
+  await key("Tab", 'button[type="reset"]');
+  await key("Enter", 'button[type="reset"]');
+  assert.equal(await page.locator("input:checked").count(), 0);
+  for (const status of await statuses.all()) {
+    assert.match(await status.ariaSnapshot(), /等你选择提示/);
+  }
+  await key("Tab", "summary");
+  await key("Enter", "summary");
+  assert.match(await page.locator("details[open]").innerText(), /没读到/);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await key("Tab", 'a[href="/evolution#entry-004"]');
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/evolution#entry-004");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "entry-004");
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log("SHIFT DIRECT PASS", { js });
+}
+
 async function run(browser, width, height, js, touch) {
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, javaScriptEnabled: js });
   page.setDefaultTimeout(10000);
@@ -36,6 +94,7 @@ async function run(browser, width, height, js, touch) {
   };
   if (touch) {
     await a.getByText("建议重试").tap();
+    await checkFirstReply(page);
     await b.getByText("提示暂无文章").tap();
   } else {
     await a.getByRole("radio", { name: "建议重试" }).press("Space");
@@ -76,6 +135,9 @@ async function run(browser, width, height, js, touch) {
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BINARY, args: ["--no-sandbox"] });
   try {
+    await directEntry(browser, true);
+    await directEntry(browser, false);
+    await run(browser, 320, 568, true, true);
     await run(browser, 360, 640, true, true);
     await run(browser, 390, 844, true, true);
     await run(browser, 1360, 820, true, false);
